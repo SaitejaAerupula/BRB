@@ -1,0 +1,33 @@
+/* Simple responsive styles for Book Recommendation Blog */
+:root{
+  --max-width:1000px;
+  --accent:#2b6cb0;
+  --muted:#6b7280;
+  --bg:#f7fafc;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:var(--bg);color:#111}
+.container{max-width:var(--max-width);margin:0 auto;padding:1rem}
+.site-header{background:linear-gradient(90deg,#fff,#f1f5f9);border-bottom:1px solid #e6eef8}
+.site-header h1{margin:0;padding:1.25rem 0;font-size:1.6rem}
+.tagline{margin:0;color:var(--muted)}
+.controls{display:flex;justify-content:space-between;align-items:center;margin:1rem 0;gap:1rem}
+.controls .left{display:flex;gap:.5rem;flex:1;align-items:center}
+.controls input[type=search],.controls select{padding:.5rem;border:1px solid #d1d5db;border-radius:6px}
+.controls .right{display:flex;gap:.5rem}
+button, .import-label{background:var(--accent);color:white;border:none;padding:.6rem .8rem;border-radius:6px;cursor:pointer}
+.import-label{display:inline-flex;align-items:center}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.post{background:white;border:1px solid #e6eef8;padding:1rem;border-radius:8px;display:flex;flex-direction:column;gap:.5rem}
+.post h3{margin:0;font-size:1.05rem}
+.meta{color:var(--muted);font-size:.9rem}
+.tags{display:flex;gap:.35rem;flex-wrap:wrap}
+.tag{background:#eef2ff;color:#2b6cb0;padding:.2rem .45rem;border-radius:999px;font-size:.8rem}
+.form-section{position:fixed;inset:0;display:grid;place-items:center;background:rgba(2,6,23,.5);padding:2rem}
+.post-form{background:white;padding:1rem;border-radius:8px;width:100%;max-width:520px;box-shadow:0 8px 30px rgba(2,6,23,.15)}
+.post-form label{display:block;margin:.5rem 0}
+.post-form input, .post-form textarea, .post-form select{width:100%;padding:.5rem;border:1px solid #d1d5db;border-radius:6px}
+.form-actions{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.5rem}
+.hidden{display:none}
+.site-footer{border-top:1px solid #e6eef8;padding:1rem;margin-top:1rem;background:#fff}
+@media (max-width:640px){.controls{flex-direction:column;align-items:stretch}.controls .left{width:100%}}

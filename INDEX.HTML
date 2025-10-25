@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Book Recommendation Blog</title>
+        <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1>Book Recommendation Blog</h1>
+            <p class="tagline">Share and discover great books — search, filter, and save your favorites.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="controls">
+            <div class="left">
+                <input id="searchInput" type="search" placeholder="Search by title, author, or tag" aria-label="Search books">
+                <select id="sortSelect" aria-label="Sort">
+                    <option value="newest">Newest</option>
+                    <option value="oldest">Oldest</option>
+                    <option value="ratingDesc">Rating (high → low)</option>
+                    <option value="ratingAsc">Rating (low → high)</option>
+                </select>
+                <select id="tagFilter" aria-label="Filter by tag">
+                    <option value="">All tags</option>
+                </select>
+            </div>
+            <div class="right">
+                <button id="addBtn">+ Add Recommendation</button>
+                <button id="exportBtn">Export JSON</button>
+                <label class="import-label">
+                    Import
+                    <input id="importInput" type="file" accept="application/json" style="display:none">
+                </label>
+            </div>
+        </section>
+
+        <section id="posts" class="posts"></section>
+
+        <section id="formSection" class="form-section hidden" aria-hidden="true">
+            <form id="postForm" class="post-form">
+                <h2 id="formTitle">Add Recommendation</h2>
+                <label>Title<input id="title" required></label>
+                <label>Author<input id="author"></label>
+                <label>Short review / notes<textarea id="notes" rows="4"></textarea></label>
+                <label>Tags (comma-separated)<input id="tags"></label>
+                <label>Rating (1-5)
+                    <select id="rating">
+                        <option value="">—</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+                    </select>
+                </label>
+                <div class="form-actions">
+                    <button type="submit" id="saveBtn">Save</button>
+                    <button type="button" id="cancelBtn">Cancel</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <small>Local demo — posts are stored in your browser (localStorage). Export to back them up.</small>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
